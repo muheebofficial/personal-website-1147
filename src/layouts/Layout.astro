@@ -85,6 +85,9 @@ const chatbotId = import.meta.env.PUBLIC_CHATBOT_ID;
 
 <Footer />
 
+<!-- Google "preferred source" button renderer (scans for [google-add-preferred-source-btn]) -->
+<script is:inline async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+
 {chatbotId && <script is:inline define:vars={{ chatbotId }}>
   window.embeddedChatbotConfig = {
     chatbotId,
