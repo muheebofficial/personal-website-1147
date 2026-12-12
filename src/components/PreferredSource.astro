@@ -1,0 +1,64 @@
+---
+/**
+ * "Add as a preferred source" prompt for Google Search (Top Stories).
+ * Docs: https://developers.google.com/search/docs/appearance/preferred-sources
+ *
+ * Google only supports domain/subdomain-level sources, so the deeplink uses the
+ * bare domain, never a /blog path. The <noscript> link keeps it working without JS.
+ */
+const domain = 'muheebsulaiman.com';
+const deeplink = `https://www.google.com/preferences/source?q=${domain}`;
+---
+
+<aside class="preferred-source" aria-label="Add Muheeb Sulaiman as a preferred source on Google">
+  <div class="preferred-source__text">
+    <p class="preferred-source__title">Want more of this in your Google results?</p>
+    <p class="preferred-source__sub">
+      Add Muheeb Sulaiman as a preferred source and my articles show up more often in your Top Stories.
+    </p>
+  </div>
+  <div class="preferred-source__action">
+    <div google-add-preferred-source-btn data-theme="dark"></div>
+    <noscript>
+      <a class="preferred-source__link" href={deeplink} target="_blank" rel="noopener">Add as a preferred source on Google →</a>
+    </noscript>
+  </div>
+  <script is:inline async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+</aside>
+
+<style>
+  .preferred-source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 56px 0 0;
+    padding: 24px 28px;
+    border: 1px solid rgba(201, 167, 108, .22);
+    border-left: 3px solid var(--gold);
+    background: rgba(201, 167, 108, .04);
+  }
+  .preferred-source__title {
+    margin: 0 0 6px;
+    font-family: var(--ff-display);
+    font-size: 1.35rem;
+    line-height: 1.25;
+    color: var(--paper);
+  }
+  .preferred-source__sub {
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--muted-light);
+  }
+  .preferred-source__action { flex-shrink: 0; }
+  .preferred-source__link {
+    color: var(--gold);
+    border-bottom: 1px solid rgba(201, 167, 108, .35);
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .preferred-source { flex-direction: column; align-items: flex-start; padding: 20px; }
+  }
+</style>

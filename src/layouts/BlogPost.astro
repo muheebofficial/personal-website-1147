@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
 import { slugify } from '../utils/slug';
+import PreferredSource from '../components/PreferredSource.astro';
 
 interface Props {
   title: string;
@@ -85,6 +86,8 @@ const totalTagCount = tags.length;
         <div class="post__body">
           <slot />
         </div>
+
+        <PreferredSource />
 
         {relatedPosts.length > 0 && (
           <nav class="post__related" aria-labelledby="related-reading-heading">
