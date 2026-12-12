@@ -1,5 +1,6 @@
 ---
 const year = new Date().getFullYear();
+const preferredSourceLink = 'https://www.google.com/preferences/source?q=muheebsulaiman.com';
 ---
 
 <!-- ======= FOOTER ======= -->
@@ -9,6 +10,13 @@ const year = new Date().getFullYear();
       <div class="footer__brand">
         <div class="footer__logo-text">Muheeb <span>Sulaiman</span></div>
         <p>Digital Marketing Strategist. Founder of Correct Marketing NG. Building revenue systems that scale businesses through SEO, ads, AI, and automation.</p>
+        <div class="footer__preferred">
+          <p class="footer__preferred-label">Want my articles in your Google results?</p>
+          <div google-add-preferred-source-btn data-theme="dark"></div>
+          <noscript>
+            <a class="footer__link" href={preferredSourceLink} target="_blank" rel="noopener">Add as a preferred source on Google →</a>
+          </noscript>
+        </div>
       </div>
       <div class="footer__col">
         <h6>Navigate</h6>
@@ -52,3 +60,13 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<style>
+  .footer__preferred { margin-top: 20px; }
+  .footer__preferred-label {
+    margin: 0 0 10px;
+    font-size: .78rem;
+    letter-spacing: .04em;
+    color: var(--muted-light);
+  }
+</style>

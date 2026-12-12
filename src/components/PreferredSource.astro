@@ -5,6 +5,7 @@
  *
  * Google only supports domain/subdomain-level sources, so the deeplink uses the
  * bare domain, never a /blog path. The <noscript> link keeps it working without JS.
+ * Google's publisher.js is loaded once, globally, in Layout.astro.
  */
 const domain = 'muheebsulaiman.com';
 const deeplink = `https://www.google.com/preferences/source?q=${domain}`;
@@ -23,7 +24,6 @@ const deeplink = `https://www.google.com/preferences/source?q=${domain}`;
       <a class="preferred-source__link" href={deeplink} target="_blank" rel="noopener">Add as a preferred source on Google →</a>
     </noscript>
   </div>
-  <script is:inline async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </aside>
 
 <style>
