@@ -29,7 +29,7 @@ Allow: /contact
 
 User-agent: Googlebot-Image
 Allow: /images/
-Allow: /og-image.png
+Allow: /og-image.jpg
 
 User-agent: Bingbot
 Allow: /

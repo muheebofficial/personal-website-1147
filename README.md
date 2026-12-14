@@ -42,7 +42,7 @@ src/
   styles/global.css     the entire visual design — ported verbatim from the old index.html
 public/
   images/               self-hosted page images
-  og-image.png          1200x630 social share card
+  og-image.jpg          1200x630 social share card
   robots.txt
 astro.config.mjs        `site`, trailingSlash, sitemap integration
 vercel.json             trailingSlash: false, to match the canonical URLs
